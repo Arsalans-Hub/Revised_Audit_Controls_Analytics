@@ -40,25 +40,19 @@ The project takes a messy, realistic mock ERP export (user access + GL transacti
 
 ## Screenshots
 
-**Data quality improvement after cleansing**
-![Data quality](outputs/charts/data_quality.png)
+**Access review: every person as a dot, every control test with its result**
+![Dashboard overview](static/dashboard-access.png)
 
-**Segregation of Duties conflicts by department**
-![SoD by department](outputs/charts/sod_by_department.png)
+**Transaction testing: model flags, approval-limit pile-up, Benford's Law and model check**
+![Transaction testing](static/dashboard-transactions.png)
 
-**Benford's Law leading-digit test**
-![Benford's Law](outputs/charts/benford_distribution.png)
-
-**Transactions flagged by the anomaly-detection model**
-![Anomaly scatter](outputs/charts/anomaly_scatter.png)
-
-The full interactive version of all of this lives in the Streamlit dashboard (`app.py`) — filterable tables, live KPIs, and drill-downs into every finding.
+Every chart in the dashboard is interactive. Hover for details, filter conflicts by department, and open the full list behind each finding.
 
 ---
 
 ## Test it with your own data
 
-The dashboard isn't locked to the sample dataset. Switch to **"Upload your own data"** in the sidebar and drop in your own `users`, `access`, and `transactions` CSVs — the same data-quality, SoD, and anomaly-detection logic runs live, in-memory, on whatever you upload (nothing is written to disk). Templates showing the expected column format are downloadable right from the sidebar (`templates/` in this repo).
+The dashboard isn't locked to the sample dataset. Switch to **"Upload your own data"** at the top of the page and drop in your own `users`, `access`, and `transactions` CSVs — the same data-quality, SoD, and anomaly-detection logic runs live, in-memory, on whatever you upload (nothing is written to disk). Templates showing the expected column format are downloadable from the same page (`templates/` in this repo).
 
 Note: your files need to roughly match the expected schema (e.g. a `status` column on users, a `role_name` column on access grants) since the Segregation-of-Duties logic depends on it — that's normal for a tool like this; a real ITGC tool expects a known schema too.
 
@@ -92,7 +86,8 @@ audit-controls-analytics/
 │   ├── data_quality.py       # SQL completeness/validity checks + cleansing + scoring
 │   ├── sod_analysis.py       # Segregation of Duties + terminated-access testing (SQL)
 │   ├── anomaly_detection.py  # control-exception checks, Benford's Law, Isolation Forest
-│   ├── charts.py             # shared matplotlib/seaborn chart functions
+│   ├── dashboard_charts.py   # interactive Plotly charts used by app.py
+│   ├── charts.py             # static matplotlib/seaborn PNGs saved by the pipeline
 │   └── run_pipeline.py       # runs the full pipeline end to end
 ├── sql/                      # the underlying SQL, as standalone .sql files
 │   ├── 01_data_quality_checks.sql
@@ -103,6 +98,8 @@ audit-controls-analytics/
 │   ├── raw/                  # the "as-exported" synthetic ERP data
 │   └── processed/            # cleaned data used for testing
 ├── outputs/                  # every finding, as CSV, plus chart PNGs
+├── static/                   # dashboard styling, font and screenshots
+├── .streamlit/config.toml    # dashboard theme
 ├── app.py                    # interactive Streamlit dashboard (sample data or your own upload)
 └── requirements.txt
 ```
@@ -119,7 +116,7 @@ audit-controls-analytics/
 
 ## Tech stack
 
-Python (pandas, numpy, scikit-learn), SQL (SQLite), Streamlit, Matplotlib/Seaborn.
+Python (pandas, numpy, scikit-learn), SQL (SQLite), Streamlit, Plotly, Matplotlib/Seaborn.
 
 ---
 
