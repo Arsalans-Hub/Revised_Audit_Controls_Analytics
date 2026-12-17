@@ -200,7 +200,7 @@ def tests_table(rows):
 st.markdown(f"<style>{(ROOT / 'static' / 'style.css').read_text()}</style>", unsafe_allow_html=True)
 
 left, right = st.columns([3, 2], vertical_alignment="center")
-left.markdown('<p class="brand">IT General Controls &amp; Data Assurance Dashboard</p>', unsafe_allow_html=True)
+left.markdown('<p class="brand">Operational Risk &amp; Controls Monitoring Dashboard</p>', unsafe_allow_html=True)
 with right.container(horizontal=True, horizontal_alignment="right"):
     mode = st.segmented_control("Data source", ["Sample data", "Upload your own"], default="Sample data",
                                 required=True, label_visibility="collapsed")
@@ -272,7 +272,7 @@ tests_table([
 ])
 
 st.markdown('<div style="height:1.6rem"></div>', unsafe_allow_html=True)
-tab_access, tab_txn, tab_dq = st.tabs(["Access", "Transactions", "Data quality"])
+tab_txn, tab_access, tab_dq = st.tabs(["Transactions", "Access", "Data quality"])
 
 # -------------------------------------------------------------------- access
 with tab_access:
